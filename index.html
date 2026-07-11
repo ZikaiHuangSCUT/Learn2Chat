@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="Deformable Neural Radiance Fields creates free-viewpoint portraits (nerfies) from casually captured videos.">
+  <meta name="keywords" content="Dyadic Motion Generation, Audio-driven Facial Animation, Digital Humans">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn2Chat: Rethinking Dyadic Talking Heads via Interaction-Modulated Monologic Priors</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./resources/icon/page.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <div style="margin-left: 0px; padding-left: 0px;">
+              <h1 class="title is-1 publication-title">
+                Learn2Chat: Rethinking Dyadic Talking Heads via Interaction-Modulated Monologic Priors
+              </h1>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=XYpIdRoAAAAJ&hl=en">Zikai Huang</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                Siyue Chen<sup>1</sup>,
+              </span>
+              <span class="author-block">
+                Xuemiao Xu<sup>1,2,3,4 &#8224</sup>,
+              </span>
+              <span class="author-block"></span>
+                <a href="https://scholar.google.com/citations?user=6OmS2wgAAAAJ&hl=en">Haoxin Yang</a><sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://scholar.google.com/citations?user=KxYpmCYAAAAJ&hl=en">Cheng Xu</a><sup>5 &#8224</sup>,
+              </span>
+              <span class="author-block"></span>
+                Yihong Lin<sup>1</sup>,
+              </span>
+              <span class="author-block">
+                <a href="https://shengfenghe.github.io/">Shengfeng He</a><sup>5</sup>
+              </span>
+            </div>
+  
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>South China University of Technology,</span>
+              <span class="author-block"><sup>2</sup>Guangdong Engineering Center for Large Model and GenAI Technology,</span>
+              <span class="author-block"><sup>3</sup>State Key Laboratory of Subtropical Building and Urban Science,</span>
+              <span class="author-block"><sup>4</sup>Ministry of Education Key Laboratory of Big Data and Intelligent Robot,</span>
+              <span class="author-block"><sup>5</sup>Singapore Management University,</span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <font color="#DC143C">Best viewed with audio 🎧</font>
+              </span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- PDF Link. -->
+                <!-- <span class="link-block">
+                  <a href=""
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span>Paper</span>
+                  </a>
+                </span> -->
+                <span class="link-block">
+                  <a href=""
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                        <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered ">
+      <div class="column is-full-width">
+        <div class="title_container">
+          <div class="box1"><img src="./resources/icon/abstract_logo.png" style="height: 45px;max-width: 100%;"></div>
+          <div class="box2"><h2 class="title is-3">Abstract</h2></div>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>
+            Dyadic conversational motion generation is essential for realistic interactive digital humans. Existing approaches typically model conversational behaviors within unified dyadic generators. However, such holistic formulations tend to couple self-speech-driven motion with partner-responsive social feedback, leaving the interaction-specific component implicit and underutilizing the speech-motion correspondence already learned by pretrained monologic motion models.
+          </p>
+          <p>
+            We propose <b><i>Learn2Chat</i></b>, a unified framework that models dyadic motion as interaction modulation over pretrained monologic motion priors. This design separates intrinsic speech-driven motion from social interaction effects and enables more structured interaction modeling.
+            Specifically, we introduce a Monologic-Anchored Motion Factorization scheme that leverages the semantic motion manifold learned from monologic data to disentangle audio-driven motion dynamics from interaction-induced modulation, yielding clean interaction representations from dyadic sequences. 
+            On top of this representation space, a Cross-Attentive Interaction Latent Prediction module maps paired speech signals to interaction latents through cross-branch attention and interaction alignment. During inference, the predicted interaction latents modulate canonical monologic motion to generate coherent and synchronized dyadic behaviors in a data-efficient manner. 
+          </p>
+          <p>
+            Extensive experiments on the DualTalk benchmark demonstrate that Learn2Chat achieves state-of-the-art performance across both quantitative metrics and perceptual evaluations. Moreover, the framework is model-agnostic and seamlessly integrates with diverse pretrained monologic motion backbones, highlighting the effectiveness of prior reuse and interaction adaptation for scalable conversational motion generation.
+          </p>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!-- <section class="section"> -->
+      <div class="container is-max-desktop">
+        <div class="columns is-centered ">
+          <div class="column is-full-width">
+            <div class="title_container">
+              <div class="box1"><img src="./resources/icon/method_logo.png" style="height: 45px;max-width: 100%;"></div>
+              <div class="box2"><h2 class="title is-3">Method</h2></div>
+            </div>
+
+            <div class="columns is-vcentered interpolation-panel">
+              <img src="./resources/method/overview.png" style="width:90%; display:block; margin:0 auto;"/>
+            </div>
+
+            <p>
+              <b>Overview of Learn2Chat.</b>
+              Learn2Chat reformulates dyadic head motion generation as interaction modulation of pretrained monologic motion priors. 
+              (a) The Monologic-Anchored Motion Factorization Learning explicitly disentangles speech-driven semantics from interaction.
+              (b) The Cross-Attentive Interaction Latent Prediction module infers interaction latent from dual-speaker audio via a dual-stream encoder, enabling plug-and-play dyadic synthesis without retraining the monologic generator.
+            </p>
+          </div>
+        </div>
+        
+    <!-- </section> -->
+    <section class="section">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered ">
+          <div class="column is-full-width">
+            <div class="title_container">
+              <div class="box1"><img src="./resources/icon/comparison_logo.png" style="height: 45px;max-width: 100%;"></div>
+              <div class="box2"><h2 class="title is-3">Comparison</h2></div>
+            </div>
+
+            <div class="hero-body heros">
+              <div class="container">
+                <div id="results-carousel" class="carousel results-carousel" data-slides-to-show="1">
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/1.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/2.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/3.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/4.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/5.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/6.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/7.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/8.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/9.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/10.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/11.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                  <div class="item itema item-shiba">
+                    <video poster="" id="steve" preload controls playsinline height="100%">
+                      <source src="./resources/comparison/12.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title">BibTeX</h2>
+        <pre><code</code></pre>
+      </div>
+    </section> -->
+
+    <section class="section">
+      <footer class="footer">
+        <div class="container">
+          <div class="content has-text-centered">
+            <p> Thanks to <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> for the website template.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </section>
+</body>
+</html>
